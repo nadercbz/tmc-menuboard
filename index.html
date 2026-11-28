@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="The Meat Company · Menuboard">
+<meta property="og:description" content="Die vier neuen Screens im Laden, Friedrichstraße 63.">
+<meta property="og:image" content="https://nadercbz.github.io/tmc-menuboard/out/Uebersicht_4_Screens.jpg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TMC Menuboard Simulation</title>
+<style>
+@font-face{font-family:'Archivo';src:url('assets/fonts/archivo.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:'Geist Mono';src:url('assets/fonts/geist-mono.woff2') format('woff2');font-weight:400 600}
+@font-face{font-family:'Instrument Serif';src:url('assets/fonts/instrument-serif-italic.woff2') format('woff2');font-style:italic}
+:root{--soot:#0b0a09;--bone:#f1e9dc;--mute:#a99e8e;--copper:#d4875a;--copper-hi:#f3c39c}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#0e0d0c;color:var(--bone);font-family:'Geist Mono',ui-monospace,monospace;overflow:hidden}
+.room{position:fixed;inset:0;
+  background:
+   radial-gradient(60% 45% at 50% 48%,rgba(212,135,90,.16),transparent 70%),
+   linear-gradient(180deg,#0a0908 0,#0a0908 7%,transparent 7.2%),
+   repeating-linear-gradient(90deg,transparent 0 calc(25vw - 2px),rgba(0,0,0,.35) calc(25vw - 2px) 25vw),
+   repeating-linear-gradient(180deg,transparent 0 calc(16vh - 2px),rgba(0,0,0,.35) calc(16vh - 2px) 16vh),
+   linear-gradient(180deg,#5b554e,#4a4540 60%,#3a3632)}
+.room::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 45%,transparent 40%,rgba(0,0,0,.55));pointer-events:none}
+.lamps{position:absolute;top:7%;left:0;right:0;display:flex;justify-content:space-around;z-index:1}
+.lamps i{width:2px;height:6vh;background:#1a1512;position:relative}
+.lamps i::after{content:"";position:absolute;left:50%;top:100%;width:3.2vh;height:2.4vh;transform:translateX(-50%);border-radius:50% 50% 8px 8px/70% 70% 8px 8px;
+  background:linear-gradient(180deg,#b9733f,#7d4321);box-shadow:0 2vh 6vh 2vh rgba(255,170,100,.22)}
+.wall{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);display:flex;gap:var(--gap);z-index:2}
+.tv{position:relative;width:var(--w);height:calc(var(--w) * 16 / 9);background:#000;border-radius:4px;padding:var(--bz);
+  box-shadow:0 0 0 1px #000,0 2vh 5vh rgba(0,0,0,.7),0 0 12vh rgba(212,135,90,.10);cursor:zoom-in}
+.tv .in{position:relative;width:100%;height:100%;overflow:hidden;background:#000}
+.tv iframe{position:absolute;left:0;top:0;width:1080px;height:1920px;border:0;transform-origin:0 0;pointer-events:none}
+.tv video{width:100%;height:100%;object-fit:cover;display:block}
+.tv .nr{position:absolute;left:0;right:0;bottom:calc(-1 * var(--bz) - 26px);text-align:center;font-size:11px;letter-spacing:.24em;color:rgba(241,233,220,.45)}
+.ui{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;flex-wrap:wrap}
+.brand{font-family:'Archivo';font-stretch:62%;font-weight:800;font-size:22px;letter-spacing:.04em;text-transform:uppercase}
+.brand em{font-family:'Instrument Serif';font-weight:400;font-style:italic;text-transform:none;color:var(--copper-hi);font-size:20px;margin-left:8px;letter-spacing:0}
+.seg{display:flex;border:1px solid rgba(241,233,220,.2);border-radius:30px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--mute);font:inherit;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:9px 14px;cursor:pointer}
+.dl{position:relative;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.dl summary{list-style:none;cursor:pointer;border:1px solid rgba(241,233,220,.2);border-radius:30px;padding:9px 14px;color:var(--copper-hi)}
+.dl summary::-webkit-details-marker{display:none}
+.dl div{position:absolute;right:0;top:calc(100% + 6px);background:#151210;border:1px solid rgba(212,135,90,.35);border-radius:12px;padding:6px;display:flex;flex-direction:column;min-width:220px;z-index:20}
+.dl a{color:var(--bone);text-decoration:none;padding:9px 10px;border-radius:8px}
+.dl a:hover{background:rgba(212,135,90,.15)}
+.seg button.on{background:linear-gradient(135deg,#f3c39c,#d4875a 45%,#a85a33);color:var(--soot)}
+.hint{position:fixed;bottom:12px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.16em;color:rgba(241,233,220,.45);z-index:5}
+.zoom{position:fixed;inset:0;z-index:9;background:rgba(5,4,4,.92);display:none;align-items:center;justify-content:center;cursor:zoom-out}
+.zoom.on{display:flex}
+.zoom .tv{cursor:zoom-out}
+</style>
+</head>
+<body>
+<div class="room"><div class="lamps"><i></i><i></i><i></i><i></i></div></div>
+<div class="ui">
+  <div class="brand">The Meat Company<em>Menuboard, 4 Screens</em></div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><details class="dl"><summary>4K Download</summary><div><a href="out/TMC_Menuboard_Screen1_2160x3840.mp4" download>Screen 1 · 2160 x 3840</a><a href="out/TMC_Menuboard_Screen2_2160x3840.mp4" download>Screen 2 · 2160 x 3840</a><a href="out/TMC_Menuboard_Screen3_2160x3840.mp4" download>Screen 3 · 2160 x 3840</a><a href="out/TMC_Menuboard_Screen4_2160x3840.mp4" download>Screen 4 · 2160 x 3840</a></div></details><div class="seg" id="mode"><button data-m="video" class="on">Videos (MP4)</button><button data-m="live">Live (HTML)</button></div></div>
+</div>
+<div class="wall" id="wall"></div>
+<div class="zoom" id="zoom"></div>
+<div class="hint">Klick auf einen Screen für die Großansicht · alle vier laufen synchron in einer 24 s Schleife</div>
+<script>
+const wall = document.getElementById('wall'), zoom = document.getElementById('zoom');
+let mode = new URLSearchParams(location.search).get('mode') || 'video';
+const vid = s => `out/vorschau/TMC_Menuboard_Screen${s}_1080x1920.mp4`;
+function size(){
+  const vw = innerWidth, vh = innerHeight;
+  const gap = Math.max(6, vw * .006), byH = (vh * .74) * 9 / 16, byW = (vw * .94 - gap * 3) / 4;
+  const w = Math.min(byH, byW);
+  document.documentElement.style.setProperty('--w', w + 'px');
+  document.documentElement.style.setProperty('--gap', gap + 'px');
+  document.documentElement.style.setProperty('--bz', Math.max(3, w * .018) + 'px');
+  document.querySelectorAll('.tv').forEach(tv => { const f = tv.querySelector('iframe'); if (f) f.style.transform = `scale(${tv.querySelector('.in').clientWidth / 1080})`; });
+}
+function tv(s, big){
+  const el = document.createElement('div'); el.className = 'tv';
+  el.innerHTML = `<div class="in">${mode === 'live' ? `<iframe src="screen.html?s=${s}" loading="eager" title="Screen ${s}"></iframe>`
+    : `<video src="${vid(s)}" muted loop playsinline preload="auto"></video>`}</div>${big ? '' : `<div class="nr">SCREEN ${s}</div>`}`;
+  return el;
+}
+function build(){
+  wall.innerHTML = '';
+  for (let s = 1; s <= 4; s++) { const t = tv(s); t.onclick = () => open(s); wall.appendChild(t); }
+  size();
+  if (mode === 'video') startVideos();
+  document.querySelectorAll('#mode button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+}
+function startVideos(){
+  const vs = [...wall.querySelectorAll('video')];
+  Promise.all(vs.map(v => new Promise(r => v.readyState >= 3 ? r() : v.addEventListener('canplaythrough', r, { once: true })))).then(() => {
+    vs.forEach(v => { v.currentTime = 0; v.play(); });
+  });
+  clearInterval(window._sync);
+  window._sync = setInterval(() => { const m = vs[0]; if (!m || m.paused) return; vs.slice(1).forEach(v => { if (Math.abs(v.currentTime - m.currentTime) > .06) v.currentTime = m.currentTime; }); }, 1500);
+}
+function open(s){
+  zoom.innerHTML = ''; const t = tv(s, true);
+  const h = innerHeight * .94, w = h * 9 / 16; t.style.width = w + 'px'; t.style.height = h + 'px';
+  zoom.appendChild(t); zoom.classList.add('on');
+  const f = t.querySelector('iframe'); if (f) requestAnimationFrame(() => f.style.transform = `scale(${t.querySelector('.in').clientWidth / 1080})`);
+  const v = t.querySelector('video'), m = wall.querySelector('video'); if (v) { v.addEventListener('loadedmetadata', () => { v.currentTime = m ? m.currentTime : 0; v.play(); }, { once: true }); }
+}
+zoom.onclick = () => { zoom.classList.remove('on'); zoom.innerHTML = ''; };
+document.getElementById('mode').onclick = e => { const m = e.target.dataset.m; if (m && m !== mode) { mode = m; build(); } };
+addEventListener('resize', size);
+build();
+</script>
+</body>
+</html>

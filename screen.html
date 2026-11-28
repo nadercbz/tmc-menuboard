@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="The Meat Company · Menuboard">
+<meta property="og:description" content="Die vier neuen Screens im Laden, Friedrichstraße 63.">
+<meta property="og:image" content="https://nadercbz.github.io/tmc-menuboard/out/Uebersicht_4_Screens.jpg">
+<meta charset="utf-8">
+<title>TMC Menuboard Screen</title>
+<meta name="viewport" content="width=1080">
+<style>
+@font-face{font-family:'Archivo';src:url('assets/fonts/archivo.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:block}
+@font-face{font-family:'Instrument Serif';src:url('assets/fonts/instrument-serif-italic.woff2') format('woff2');font-style:italic;font-weight:400;font-display:block}
+@font-face{font-family:'Geist Mono';src:url('assets/fonts/geist-mono.woff2') format('woff2');font-weight:400 600;font-display:block}
+@font-face{font-family:'Geist';src:url('assets/fonts/geist.woff2') format('woff2');font-weight:300 700;font-display:block}
+
+:root{
+  --soot:#0b0a09;--coal:#131110;--ash:#1c1916;--smoke:#2a2622;
+  --bone:#f1e9dc;--bone-2:#d8cdbc;--mute:#a99e8e;--dim:#6f665b;
+  --copper:#d4875a;--copper-hi:#f3c39c;--copper-lo:#8f4b2a;--gold:#c9a25b;--ember:#ff5a1f;
+  --copper-grad:linear-gradient(135deg,#f3c39c 0%,#d4875a 45%,#a85a33 100%);
+  --line:rgba(241,233,220,.14);
+  --pad:52px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--soot)}
+body{color:var(--bone);font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#screen{position:relative;width:1080px;height:1920px;overflow:hidden;background:
+  radial-gradient(120% 60% at 50% -10%,rgba(212,135,90,.13),transparent 60%),
+  radial-gradient(90% 50% at 50% 115%,rgba(143,75,42,.22),transparent 70%),var(--soot)}
+
+/* Atmosphäre */
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.smoke{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;
+  background:radial-gradient(circle,rgba(241,233,220,.10),rgba(241,233,220,0) 65%);
+  animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(var(--dx),var(--dy),0) scale(1.25)}}
+.ember{position:absolute;bottom:-20px;width:var(--sz);height:var(--sz);border-radius:50%;
+  background:radial-gradient(circle,#ffd2a8 0%,#ff7a2e 45%,rgba(255,90,31,0) 72%);
+  animation:rise var(--d) linear infinite;opacity:0}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}8%{opacity:var(--o)}70%{opacity:calc(var(--o)*.7)}
+  100%{transform:translate(var(--sway),calc(-1 * var(--h)));opacity:0}}
+.grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Kopf */
+.wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:0 var(--pad)}
+.top{display:flex;align-items:center;justify-content:space-between;padding-top:44px;height:118px}
+.top img{height:58px;width:auto}
+.meta{font-family:'Geist Mono',monospace;font-size:17px;letter-spacing:.22em;color:var(--mute);text-transform:uppercase;text-align:right;line-height:1.5}
+.meta b{color:var(--copper);font-weight:500}
+.head{position:relative;padding:6px 0 26px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.title{position:relative;display:inline-block;font-family:'Archivo';font-stretch:62%;font-weight:850;text-transform:uppercase;
+  font-size:200px;line-height:.82;letter-spacing:-.01em;color:var(--bone)}
+.title .glint{position:absolute;inset:0;color:transparent;
+  background:linear-gradient(100deg,transparent 35%,rgba(243,195,156,.0) 40%,#f3c39c 50%,rgba(243,195,156,0) 60%,transparent 65%) no-repeat;
+  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:glint 24s linear infinite}
+@keyframes glint{0%{background-position:120% 0}7%{background-position:-20% 0}100%{background-position:-20% 0}}
+.sub{display:flex;align-items:baseline;gap:22px;margin-top:16px}
+.sub em{font-family:'Instrument Serif',serif;font-style:italic;font-size:46px;color:var(--copper-hi);line-height:1}
+.sub .no{font-family:'Geist Mono';font-size:16px;letter-spacing:.24em;color:var(--dim)}
+.headline-run{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden}
+.headline-run i{position:absolute;top:0;width:280px;height:2px;left:-300px;
+  background:linear-gradient(90deg,transparent,#f3c39c,transparent);animation:run 24s linear infinite}
+@keyframes run{0%{left:-300px}6%{left:1080px}100%{left:1080px}}
+
+/* Produkt */
+.grid{display:grid;flex:1;min-height:0}
+.it{position:relative;display:flex;min-width:0;min-height:0}
+.ph{position:relative;flex:none}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 22px 22px rgba(0,0,0,.65));animation:bob 6s ease-in-out infinite;animation-delay:var(--bd,0s)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.ph::before{content:"";position:absolute;inset:8% 4% 0;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(212,135,90,.30),rgba(212,135,90,0));opacity:.55;transform:translateY(12%)}
+.halo{position:absolute;inset:-6% -4%;border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,170,110,.45),rgba(255,120,50,.12) 60%,rgba(255,90,31,0))}
+.tx{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.pr{font-family:'Archivo';font-stretch:62%;font-weight:800;font-size:66px;line-height:.9;letter-spacing:-.01em;
+  background:var(--copper-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  display:flex;align-items:flex-start;gap:6px}
+.pr small{font-size:.42em;margin-top:.12em;font-weight:700}
+.it h3{font-family:'Archivo';font-stretch:62%;font-weight:750;text-transform:uppercase;font-size:33px;line-height:.98;letter-spacing:.01em;margin-top:8px;color:var(--bone)}
+.it p{font-size:16.5px;line-height:1.28;color:var(--mute);margin-top:7px;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ex{font-family:'Geist Mono';font-size:13px;letter-spacing:.06em;color:var(--copper-hi);margin-top:9px;text-transform:uppercase}
+.tag{position:absolute;z-index:3;font-family:'Geist Mono';font-weight:500;font-size:13px;letter-spacing:.2em;text-transform:uppercase;
+  padding:6px 10px 5px;border-radius:3px;background:var(--copper-grad);color:var(--soot)}
+.tag.scharf{background:linear-gradient(135deg,#ffb36b,#ff5a1f 60%,#b32d0c);display:flex;align-items:center;gap:8px}
+.chilis{display:inline-flex;gap:2px;font-style:normal}
+.chilis svg{width:14px;height:14px;display:block}
+.ln .hot{display:inline-flex;margin-right:8px;color:#ff6a2a;vertical-align:-1px}
+.ln .hot svg{width:14px;height:14px}
+
+/* Zeilen Layout: Bild links, Text rechts */
+.row .it{align-items:center;gap:22px}
+.row .ph{width:230px;height:100%;max-height:250px}
+.meat .it p{-webkit-line-clamp:3}
+.burger .it p{-webkit-line-clamp:5}
+.row .tag{left:0;top:6%}
+
+/* Karten Layout: Bild oben */
+.card .it{flex-direction:column;align-items:center;text-align:center}
+.card .ph{width:100%;flex:1;min-height:0}
+.card .tx{flex:none;align-items:center;padding-top:6px}
+.card .pr{position:absolute;right:6px;top:4px;font-size:54px}
+.card h3{font-size:30px;margin-top:2px}
+.card p{font-size:16.5px;margin-top:4px;max-width:300px}
+.card .tag{left:4px;top:8px}
+
+/* Fuß */
+.foot{position:relative;height:84px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);
+  font-family:'Geist Mono';font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:18px}
+.foot b{color:var(--bone-2);font-weight:500}
+.foot .run{position:absolute;left:calc(-1 * var(--pad));right:calc(-1 * var(--pad));top:-1px;height:2px;overflow:hidden}
+.foot .run i{position:absolute;top:0;width:340px;height:2px;left:-360px;background:linear-gradient(90deg,transparent,#ffb27a,transparent);
+  animation:run 24s linear infinite}
+
+/* Screen 1: Mittag */
+.lunch{position:relative;height:610px;margin:6px 0 34px;border-radius:22px;overflow:hidden;
+  background:linear-gradient(160deg,#2a1a11 0%,#160f0b 55%,#0e0b09 100%);border:1px solid rgba(212,135,90,.35)}
+.lunch::after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 1px rgba(243,195,156,.08),inset 0 -120px 160px rgba(0,0,0,.45);pointer-events:none}
+.lunch .l-tx{position:absolute;left:48px;top:40px;width:470px;z-index:3}
+.lunch .kick{font-family:'Geist Mono';font-size:18px;letter-spacing:.24em;color:var(--copper-hi);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.lunch .kick::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--ember);box-shadow:0 0 18px var(--ember);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.lunch h2{font-family:'Archivo';font-stretch:62%;font-weight:850;font-size:132px;line-height:.82;text-transform:uppercase;margin-top:20px}
+.lunch .with{position:absolute;left:48px;top:452px;z-index:3;font-family:'Instrument Serif';font-style:italic;font-size:40px;color:var(--bone-2);line-height:1.05}
+.lunch .big{position:absolute;left:48px;top:312px;z-index:3;font-family:'Archivo';font-stretch:62%;font-weight:850;font-size:170px;line-height:.8;
+  background:var(--copper-grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:flex;gap:10px}
+.lunch .big small{font-size:.36em;margin-top:.14em}
+.lunch .l-img{position:absolute;right:-10px;top:70px;width:500px;height:420px;z-index:2}
+.lunch .l-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(0,0,0,.7));opacity:0;
+  animation:xf 24s linear infinite}
+@keyframes xf{0%{opacity:0;transform:scale(.94) translateY(14px)}3%{opacity:1;transform:scale(1)}31%{opacity:1;transform:scale(1.03)}34.5%{opacity:0;transform:scale(1.06) translateY(-6px)}100%{opacity:0}}
+.lunch .l-glow{position:absolute;right:20px;top:110px;width:480px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,140,70,.35),rgba(255,90,31,0));z-index:1}
+.lunch .opts{position:absolute;left:48px;right:48px;bottom:36px;z-index:3;display:flex;gap:12px}
+.lunch .opt{position:relative;flex:1;height:58px;display:flex;align-items:center;justify-content:center;border-radius:40px;border:1px solid rgba(241,233,220,.18);
+  font-family:'Archivo';font-stretch:62%;font-weight:700;font-size:23px;text-transform:uppercase;color:var(--bone-2);letter-spacing:.02em;overflow:hidden;white-space:nowrap}
+.lunch .opt i{position:absolute;inset:0;background:var(--copper-grad);opacity:0;animation:xo 24s linear infinite}
+.lunch .opt span{position:relative}
+@keyframes xo{0%{opacity:0}3%{opacity:1}31%{opacity:1}34.5%{opacity:0}100%{opacity:0}}
+.lunch .opt.on span{color:var(--soot)}
+.sec{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}
+.sec h2{font-family:'Archivo';font-stretch:62%;font-weight:850;font-size:110px;line-height:.82;text-transform:uppercase;position:relative}
+.sec em{font-family:'Instrument Serif';font-style:italic;font-size:40px;color:var(--copper-hi)}
+
+/* Screen 3: Sweets */
+.sweet{position:relative;height:240px;margin-top:22px;display:grid;grid-template-columns:1fr 330px;gap:30px}
+.sweet .box{position:relative;display:flex;align-items:center;gap:24px;border-radius:20px;padding:0 30px 0 10px;
+  background:linear-gradient(150deg,#241812,#120d0a);border:1px solid rgba(212,135,90,.32)}
+.sweet .ph{width:220px;height:210px}
+.sweet .k{font-family:'Geist Mono';font-size:15px;letter-spacing:.24em;color:var(--copper-hi);text-transform:uppercase}
+.sweet h3{font-family:'Archivo';font-stretch:62%;font-weight:800;font-size:56px;line-height:.9;text-transform:uppercase;margin-top:8px}
+.sweet p{font-size:17px;color:var(--mute);margin-top:8px;line-height:1.3}
+.sweet .pr{position:absolute;right:30px;bottom:26px;font-size:80px}
+.note{display:flex;flex-direction:column;justify-content:center;gap:14px;font-family:'Instrument Serif';font-style:italic;font-size:30px;line-height:1.12;color:var(--bone-2)}
+.note span{font-family:'Geist Mono';font-style:normal;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);line-height:1.6}
+
+/* Screen 4: Saucen und Drinks */
+.duo{display:grid;grid-template-columns:1.12fr 1fr;gap:44px;flex:none;margin-top:18px}
+.duo h2{font-family:'Archivo';font-stretch:62%;font-weight:850;font-size:82px;line-height:.82;text-transform:uppercase;margin-bottom:6px}
+.duo h2 em{font-family:'Instrument Serif';font-weight:400;font-size:30px;color:var(--copper-hi);text-transform:none;margin-left:12px;letter-spacing:0}
+.ln{display:flex;align-items:center;gap:14px;padding:5px 0;border-bottom:1px solid rgba(241,233,220,.07)}
+.ln .th{width:42px;height:42px;flex:none;border-radius:50%;overflow:hidden}
+.ln .th img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.ln .n{flex:1;min-width:0}
+.ln .n b{display:block;font-family:'Archivo';font-stretch:72%;font-weight:700;font-size:24px;line-height:1.02;text-transform:uppercase;letter-spacing:.01em}
+.ln .n small{display:block;font-size:13.5px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln .p{font-family:'Archivo';font-stretch:62%;font-weight:800;font-size:34px;color:var(--copper);min-width:58px;text-align:right}
+.ln .v{font-family:'Geist Mono';font-size:14px;color:var(--copper-hi);letter-spacing:.06em;width:58px;flex:none}
+.drinks .ln{padding:13px 0}
+.badge{position:relative;margin-top:30px;height:220px;display:flex;align-items:center;justify-content:center}
+.badge img{height:220px;width:220px;border-radius:50%;mix-blend-mode:lighten;opacity:.92}
+</style>
+</head>
+<body>
+<div id="screen"><div class="fx" id="fx"></div><div class="wrap" id="wrap"></div></div>
+<script src="js/daten.js"></script>
+<script>
+(function(){
+const LOOP = 24000;
+const D = window.MB_DATEN, K = D.kategorien;
+const q = new URLSearchParams(location.search);
+const S = Math.min(4, Math.max(1, +(q.get('s') || 1)));
+const RENDER = q.has('render');
+const wrap = document.getElementById('wrap'), fx = document.getElementById('fx');
+
+const fmt = p => String(p).split('/').map(x => { x = x.trim(); return /,\d$/.test(x) ? x + '0' : x; }).join(' / ');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const find = (kat, name) => K[kat].items.find(i => i.name === name);
+const img = b => `assets/img/${b}.webp`;
+let rnd = (() => { let a = 1337 * S; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })();
+
+function price(p){ const f = fmt(p); return `<div class="pr"><span>${esc(f)}</span></div>`; }
+const CHILI = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M11.6 1.2c-.3-.3-.8-.2-1 .2-.2.4-.1.8.2 1 .5.4.7.9.7 1.4-1-.3-2.2 0-3 .8C6.9 6.2 6.6 9 4.4 11.1 3.3 12.2 1.9 12.8.9 13c-.5.1-.8.6-.6 1.1.2.4.6.6 1 .6 3.6 0 7.4-1.6 9.6-4.4 1.4-1.8 2-3.9 1.5-5.6.6-.8.6-1.9 0-2.7-.2-.3-.5-.6-.8-.8z"/></svg>';
+const SPICE = {1:'Leicht scharf',2:'Scharf',3:'Sehr scharf'};
+const chilis = n => n ? `<i class="chilis">${CHILI.repeat(n)}</i>` : '';
+function tagFor(i){ if (i.chili) return `<span class="tag scharf">${SPICE[i.chili]}${chilis(i.chili)}</span>`; return i.tag ? `<span class="tag ${i.tag}">${i.tag === 'scharf' ? 'Scharf' : 'Signature'}</span>` : ''; }
+function item(i, k, extraImg){
+  const imgs = extraImg ? `<img src="${img(i.bild)}" class="xa"><img src="${img(extraImg)}" class="xb">` : `<img src="${img(i.bild)}" alt="">`;
+  let text = i.text || '';
+  if (i.name === '3 Chicken Tenders') text = 'Hähnchen, Panko, wahlweise Miso BBQ oder Garlic Parmesan. Mit 2 Dips.';
+  const KURZ = { 'Pastrami': 'Hauchdünn geschnitten, 14 Tage gepökelt, schonend geräuchert.',
+    'Brisket': 'Rinderbrust, 16 Stunden über Kirsch- und Walnussholz geräuchert.',
+    'Short Rib': 'Butterzarte Rinderrippe, geräuchert, bis sie vom Knochen fällt.',
+    'Pulled Beef': 'Stundenlang geräuchert, fein gezupft, mit BBQ-Sauce verfeinert.',
+    'Entrecôte 300 g': 'USDA Prime Rib-Eye, perfekt marmoriert, auf den Punkt gegrillt.' };
+  if (KURZ[i.name] && i.menge !== undefined || (KURZ[i.name] && i.bild && /meat|shortrib|entrecotemeat|pastrami$/.test(i.bild))) text = KURZ[i.name];
+  return `<article class="it" data-k="${k}">${tagFor(i)}
+    <div class="ph" style="--bd:${(-k * 0.83).toFixed(2)}s"><div class="halo"></div>${imgs}</div>
+    <div class="tx">${price(i.preis)}<h3>${esc(i.name)}</h3>${text ? `<p>${esc(text)}</p>` : ''}${i.extra ? `<div class="ex">${esc(i.extra)}</div>` : ''}</div>
+  </article>`;
+}
+function header(title, sub, no, meta){
+  return `<div class="top"><img src="assets/img/wordmark.webp" alt="The Meat Company"><div class="meta">${meta}</div></div>
+  <div class="head"><div class="title">${title}<span class="glint" aria-hidden="true">${title}</span></div>
+  <div class="sub"><em>${esc(sub)}</em><span class="no">${no}</span></div><div class="headline-run"><i></i></div></div>`;
+}
+function foot(right){
+  return `<div class="foot"><div class="run"><i></i></div><span><b>The Meat Company</b> · Made in Berlin</span><span>${right}</span></div>`;
+}
+
+let html = '';
+if (S === 1) {
+  const m = D.mittag;
+  html += `<div class="top"><img src="assets/img/wordmark.webp" alt="The Meat Company"><div class="meta"><b>01</b> / 04<br>Friedrichstraße 63</div></div>
+  <div class="lunch">
+    <div class="l-glow"></div>
+    <div class="l-img">${m.bilder.map((b, k) => `<img src="${img(b)}" style="animation-delay:${-(k ? 24 - k * 8 : 0)}s">`).join('')}</div>
+    <div class="l-tx"><div class="kick">${esc(m.zeit)}</div><h2>Mittags<br>Menü</h2></div><div class="with">Burger, Pommes &amp; Getränk</div>
+    <div class="big"><span>${fmt(m.preis)}</span><small>€</small></div>
+    <div class="opts">${m.burger.map((b, k) => `<div class="opt"><i style="animation-delay:${-(k ? 24 - k * 8 : 0)}s"></i><span>${esc(b.replace(' Brioche Burger', ''))}</span></div>`).join('')}</div>
+  </div>
+  <div class="sec"><h2>Sides<span class="glint"></span></h2><em>Was daneben gehört</em></div>`;
+  const order = ['Pommes Frites','Süßkartoffelpommes','Mac\'n Cheese','Mash & Truffle','Mash & Parmesan','Mash & Gravy','Pulled Beef Tacos','Texas Chili','Mexican Corn','Caesar Salad','Miso Gurken','Cole Slaw'];
+  html += `<div class="grid card" style="grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);column-gap:26px;row-gap:12px">${order.map((n, k) => item(find('sides', n), k)).join('')}</div>`;
+  html += foot('Alle Preise in Euro inkl. MwSt.');
+}
+if (S === 2) {
+  const b = K.burger.items.filter(i => i.bild !== 'patty');
+  const patty = K.burger.items.find(i => i.bild === 'patty');
+  html += header('Burger', K.burger.untertitel, 'N° 02', '<b>02</b> / 04<br>Seit 2024');
+  html += `<div class="grid row burger" style="grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);column-gap:34px;row-gap:6px">${b.map((i, k) => item(i, k)).join('')}</div>`;
+  html += `<div class="ln" style="margin-top:14px;padding:12px 18px;border:1px solid rgba(212,135,90,.32);border-radius:16px;background:rgba(212,135,90,.06)">
+    <div class="th" style="width:64px;height:64px;border-radius:12px"><img src="${img('patty')}" style="object-fit:contain;transform:none"></div>
+    <div class="n"><b style="font-size:30px">Extra: ${esc(patty.name)}</b><small style="white-space:normal;font-size:15.5px;color:var(--mute)">150 g USDA Prime Beefpatty vom Grill, mit geschmolzenem Käse. Pur und ehrlich.</small></div>
+    <div class="p" style="font-size:52px">${fmt(patty.preis)}</div></div>`;
+  html += foot('USDA Prime Beef');
+}
+if (S === 3) {
+  const s = K.sandwiches.items;
+  const order = ['TMC-Pastrami-Sandwich','Reuben Sandwich','Pastrami Sub','Meat Cheesesteak Sandwich','Entrecôte Sandwich','Rinderfilet Sandwich','Short Rib Sub','Chicken Wrap'];
+  html += header('Sandwiches', 'Wraps & Subs. Auf Bestellung geschichtet', 'N° 03', '<b>03</b> / 04<br>Made in Berlin');
+  html += `<div class="grid row" style="grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);column-gap:34px;row-gap:8px">${order.map((n, k) => item(s.find(i => i.name === n), k)).join('')}</div>`;
+  const c = K.sweets.items[0];
+  html += `<div class="sweet"><div class="box"><div class="ph"><div class="halo"></div><img src="${img(c.bild)}"></div>
+     <div><div class="k">Sweets · Zum Schluss</div><h3>${esc(c.name)}</h3><p>Daily Specials. Frag unser Team<br>nach der Sorte des Tages.</p></div>${price(c.preis)}</div>
+     <div class="note">Allergene &amp; Produkt­informationen erhältst du bei unserem Team.<span>Alle Preise in Euro<br>inkl. MwSt.</span></div></div>`;
+  html += foot('Smokehouse · Berlin-Mitte');
+}
+if (S === 4) {
+  const m = K.meat.items;
+  html += header('Meat', 'Vom Blech, mit Miso-Gurken & Rotkraut', 'N° 04', '<b>04</b> / 04<br>16 h geräuchert');
+  html += `<div class="grid row meat" style="grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);column-gap:34px;row-gap:4px;flex:none;height:700px">${m.map((i, k) => item(i, k, i.bild === 'tendersmiso' ? 'tendersparmesan' : null)).join('')}</div>`;
+  const sauces = K.sauces.items.map(i => `<div class="ln"><div class="th"><img src="${img(i.bild)}"></div><div class="n"><b>${esc(i.name)}</b>${i.text ? `<small>${i.chili ? `<span class="hot">${chilis(i.chili)}</span>` : ''}${esc(i.text)}</small>` : ''}</div><div class="p">${fmt(i.preis)}</div></div>`).join('');
+  const drinks = K.drinks.items.map(i => `<div class="ln"><div class="v">${esc((i.menge || '').replace(' l', 'l'))}</div><div class="n"><b>${esc(i.name)}</b>${i.text ? `<small>${esc(i.text)}</small>` : ''}</div><div class="p">${fmt(i.preis)}</div></div>`).join('');
+  html += `<div class="duo"><div><h2>Sauces<em>hausgemacht</em></h2>${sauces}</div>
+    <div class="drinks"><h2>Drinks<em>eiskalt</em></h2>${drinks}<div class="badge"><img src="assets/img/logo.webp" alt=""></div></div></div>`;
+  html += `<div style="flex:1"></div>` + foot('@themeatcompanyberlin');
+}
+wrap.innerHTML = html;
+
+/* Atmosphäre: Rauch und Glut */
+for (let k = 0; k < 4; k++) {
+  const e = document.createElement('div'); e.className = 'smoke';
+  const w = 500 + rnd() * 500;
+  Object.assign(e.style, { width: w + 'px', height: w * .7 + 'px', left: (rnd() * 1080 - w / 2) + 'px', top: (200 + rnd() * 1500) + 'px',
+    animationDelay: (-rnd() * 24).toFixed(2) + 's' });
+  e.style.setProperty('--dx', ((rnd() - .5) * 260).toFixed(0) + 'px'); e.style.setProperty('--dy', (-60 - rnd() * 160).toFixed(0) + 'px');
+  fx.appendChild(e);
+}
+const durs = [6, 8, 12];
+for (let k = 0; k < 34; k++) {
+  const e = document.createElement('div'); e.className = 'ember';
+  const d = durs[k % 3];
+  e.style.left = (rnd() * 1080).toFixed(0) + 'px';
+  e.style.setProperty('--sz', (4 + rnd() * 9).toFixed(1) + 'px');
+  e.style.setProperty('--d', d + 's');
+  e.style.setProperty('--o', (.35 + rnd() * .6).toFixed(2));
+  e.style.setProperty('--h', (700 + rnd() * 1300).toFixed(0) + 'px');
+  e.style.setProperty('--sway', ((rnd() - .5) * 220).toFixed(0) + 'px');
+  e.style.animationDelay = (-rnd() * d).toFixed(2) + 's';
+  fx.appendChild(e);
+}
+const g = document.createElement('div'); g.className = 'grain'; fx.appendChild(g);
+
+/* Gemeinsame Show über alle vier Screens: Lichtlauf von links nach rechts, Screen für Screen */
+const off = (S - 1) * 1.45;
+document.querySelectorAll('.glint, .headline-run i, .foot .run i').forEach(el => el.style.animationDelay = (-(24 - off) % 24) + 's');
+
+/* Spotlight: nacheinander leuchtet je ein Gericht auf */
+const items = [...document.querySelectorAll('.grid .it')];
+const N = items.length, win = LOOP / N;
+items.forEach((it, k) => {
+  const a = win * 0.86 / LOOP, s0 = 0.06 * win / LOOP;
+  const kf = [{ offset: 0, opacity: 0 }, { offset: s0, opacity: 1 }, { offset: a, opacity: 1 }, { offset: Math.min(a + s0, 1), opacity: 0 }, { offset: 1, opacity: 0 }];
+  const halo = it.querySelector('.halo');
+  halo.animate(kf, { duration: LOOP, iterations: Infinity, delay: -(LOOP - k * win) % LOOP, easing: 'linear' });
+  const ph = it.querySelector('.ph');
+  ph.animate([{ offset: 0, transform: 'scale(1)' }, { offset: s0, transform: 'scale(1.07)' }, { offset: a, transform: 'scale(1.07)' }, { offset: Math.min(a + s0, 1), transform: 'scale(1)' }, { offset: 1, transform: 'scale(1)' }],
+    { duration: LOOP, iterations: Infinity, delay: -(LOOP - k * win) % LOOP, easing: 'ease-in-out' });
+});
+/* Tenders: Miso und Garlic Parmesan im Wechsel */
+document.querySelectorAll('.xb').forEach(el => el.animate([{ opacity: 0 }, { opacity: 0, offset: .44 }, { opacity: 1, offset: .5 }, { opacity: 1, offset: .94 }, { opacity: 0 }], { duration: LOOP, iterations: Infinity }));
+document.querySelectorAll('.xa').forEach(el => el.animate([{ opacity: 1 }, { opacity: 1, offset: .44 }, { opacity: 0, offset: .5 }, { opacity: 0, offset: .94 }, { opacity: 1 }], { duration: LOOP, iterations: Infinity }));
+
+/* Takt: alles läuft auf derselben Uhr, damit vier Bildschirme synchron sind */
+function setT(ms, pause){ document.getAnimations().forEach(a => { if (pause) a.pause(); a.currentTime = ms % LOOP + (a.effect && a.effect.getTiming ? 0 : 0); }); }
+window.MB = { LOOP, setT, ready: false };
+Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(() => {}))]).then(() => {
+  if (RENDER) setT(0, true); else { setT(Date.now() % LOOP); setInterval(() => setT(Date.now() % LOOP), 60000); }
+  window.MB.ready = true;
+});
+})();
+</script>
+</body>
+</html>

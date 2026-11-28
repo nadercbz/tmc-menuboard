@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>TMC Video Wall</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Archivo';src:url('../assets/fonts/archivo.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:block}
+@font-face{font-family:'Instrument Serif';src:url('../assets/fonts/instrument-serif-italic.woff2') format('woff2');font-style:italic;font-weight:400;font-display:block}
+@font-face{font-family:'Geist Mono';src:url('../assets/fonts/geist-mono.woff2') format('woff2');font-weight:400 600;font-display:block}
+@font-face{font-family:'Geist';src:url('../assets/fonts/geist.woff2') format('woff2');font-weight:300 700;font-display:block}
+:root{
+  --soot:#0b0a09;--coal:#131110;--bone:#f1e9dc;--bone-2:#d8cdbc;--mute:#a99e8e;--dim:#6f665b;
+  --copper:#d4875a;--copper-hi:#f3c39c;--gold:#c9a25b;--ember:#ff5a1f;
+  --copper-grad:linear-gradient(135deg,#f3c39c 0%,#d4875a 45%,#a85a33 100%);
+  --line:rgba(241,233,220,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000;overflow:hidden;height:100%}
+body{color:var(--bone);font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#buehne{position:absolute;left:0;top:0;width:4320px;height:1920px;transform-origin:0 0;overflow:hidden;background:var(--soot)}
+.arch{font-family:'Archivo';font-stretch:62%;text-transform:uppercase}
+.mono{font-family:'Geist Mono',monospace;text-transform:uppercase;letter-spacing:.22em}
+.ser{font-family:'Instrument Serif',serif;font-style:italic}
+.kupfer{background:var(--copper-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- Wand: Monitor 1 bis 3 ---------- */
+#wand{position:absolute;left:0;top:0;width:3240px;height:1920px;overflow:hidden;background:var(--soot)}
+#film{position:absolute;inset:0;overflow:hidden;background:#050404}
+#film .bild{position:absolute;left:0;top:0;width:3240px;height:1920px;transform-origin:50% 56%;will-change:transform}
+#film img,#film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#film .rand{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(5,4,4,.78) 0%,rgba(5,4,4,.0) 30%,rgba(5,4,4,0) 70%,rgba(5,4,4,.78) 100%)}
+.ft{position:absolute;top:0;width:1080px;height:1920px;padding:0 84px;display:flex;flex-direction:column;justify-content:center}
+.ft.l{left:0}.ft.r{left:2160px;align-items:flex-end;text-align:right}
+.ft .eye{font-size:24px;color:var(--copper-hi);display:flex;align-items:center;gap:16px}
+.ft .eye i{width:14px;height:14px;border-radius:50%;background:var(--ember);box-shadow:0 0 22px var(--ember)}
+.ft h1{font-weight:850;font-size:268px;line-height:.8;margin-top:34px;letter-spacing:-.01em}
+.ft h1 span{display:block}
+.ft .claim{font-size:74px;line-height:1;color:var(--copper-hi);margin-top:44px}
+.ft .zut{list-style:none;margin-top:8px}
+.ft .zut li{font-family:'Archivo';font-stretch:62%;font-weight:750;text-transform:uppercase;font-size:76px;line-height:1;padding:22px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.ft .zut li small{display:block;font-family:'Geist Mono';font-stretch:100%;font-weight:400;font-size:21px;letter-spacing:.2em;color:var(--mute);margin-top:10px}
+.ft .preis{font-weight:850;font-size:330px;line-height:.8;margin-top:56px;display:flex;gap:14px;justify-content:flex-end}
+.ft .preis small{font-size:.34em;margin-top:.1em}
+.ft .lab{font-size:22px;color:var(--mute);margin-bottom:10px}
+
+#kats{position:absolute;inset:0}
+.kat{position:absolute;top:0;width:1080px;height:1920px;overflow:hidden;padding:0 64px;display:flex;flex-direction:column;
+  background:radial-gradient(110% 46% at 50% 47%,rgba(212,135,90,.20),transparent 68%),
+  radial-gradient(120% 50% at 50% -12%,rgba(212,135,90,.14),transparent 60%),
+  radial-gradient(90% 40% at 50% 112%,rgba(143,75,42,.26),transparent 70%),var(--soot)}
+.kat .top{display:flex;align-items:center;justify-content:space-between;height:150px;padding-top:40px;flex:none}
+.kat .top img{height:64px}
+.kat .top .mono{font-size:19px;color:var(--mute);text-align:right;line-height:1.5}
+.kat .top b{color:var(--copper);font-weight:500}
+.kat .titel{font-weight:850;line-height:.8;letter-spacing:-.01em;margin-top:14px;position:relative;white-space:nowrap}
+.kat .titel .gl{position:absolute;inset:0;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(100deg,transparent 40%,#f3c39c 50%,transparent 60%);background-repeat:no-repeat;background-size:300% 100%}
+.kat .sub{font-size:54px;color:var(--copper-hi);line-height:1;margin-top:22px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.kat .held{position:relative;flex:1;min-height:0}
+.kat .p{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;will-change:transform,opacity}
+.kat .ph{position:relative;width:100%;flex:1;min-height:0}
+.kat .ph::before{content:"";position:absolute;inset:6% 2% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,150,80,.34),rgba(255,120,50,0))}
+.kat .ph img{position:absolute;inset:3% 0;width:100%;height:94%;object-fit:contain;filter:drop-shadow(0 46px 44px rgba(0,0,0,.7))}
+.kat .tx{flex:none;width:100%;height:470px;position:relative}
+.kat .tag{display:inline-block;font-family:'Geist Mono';font-weight:500;font-size:20px;letter-spacing:.2em;text-transform:uppercase;padding:9px 16px 8px;border-radius:4px;background:var(--copper-grad);color:var(--soot)}
+.kat .tag.leer{visibility:hidden}
+.kat .tx h2{font-weight:800;font-size:104px;line-height:.86;margin-top:20px;max-width:540px}
+.kat .tx p{font-size:31px;line-height:1.26;color:var(--mute);margin-top:22px;max-width:640px;text-wrap:pretty}
+.kat .tx .pr{position:absolute;right:0;top:34px;font-weight:850;font-size:236px;line-height:.8;display:flex;gap:10px}
+.kat .tx .pr small{font-size:.34em;margin-top:.1em}
+.kat .tx .pr.lang{font-size:150px;top:46px}
+.kat .tx .ein{position:absolute;right:0;top:182px;font-family:'Geist Mono';font-size:20px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+.kat .pills{display:flex;gap:14px;flex:none;height:74px}
+.kat .pill{position:relative;flex:1;border-radius:40px;border:1px solid rgba(241,233,220,.2);overflow:hidden;display:flex;align-items:center;justify-content:center;
+  font-family:'Archivo';font-stretch:62%;font-weight:700;font-size:27px;text-transform:uppercase;letter-spacing:.02em;color:var(--bone-2);white-space:nowrap}
+.kat .pill i{position:absolute;inset:0;background:var(--copper-grad);transform-origin:0 50%}
+.kat .pill span{position:relative}
+.kat .fuss{flex:none;height:112px;display:flex;align-items:center;justify-content:space-between;font-size:19px;color:var(--dim)}
+.kat .fuss b{color:var(--bone-2);font-weight:500}
+.kat .fuss .pf{color:var(--copper-hi)}
+
+/* ---------- Monitor 4: die ganze Karte ---------- */
+#karte{position:absolute;left:3240px;top:0;width:1080px;height:1920px;overflow:hidden;padding:0 56px;display:flex;flex-direction:column;
+  background:radial-gradient(120% 40% at 50% -10%,rgba(212,135,90,.15),transparent 60%),radial-gradient(90% 34% at 50% 112%,rgba(143,75,42,.2),transparent 70%),var(--soot)}
+#karte .top{display:flex;align-items:flex-end;justify-content:space-between;height:176px;padding-bottom:22px;flex:none;border-bottom:1px solid var(--line);position:relative}
+#karte .top img{height:70px;margin-bottom:6px}
+#karte .top h1{font-weight:850;font-size:124px;line-height:.8}
+#karte .lauf{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden}
+#karte .lauf i{position:absolute;top:0;left:0;width:320px;height:2px;background:linear-gradient(90deg,transparent,#f3c39c,transparent)}
+#karte .mittag{flex:none;margin-top:24px;height:140px;border-radius:20px;border:1px solid rgba(212,135,90,.4);background:linear-gradient(150deg,#2a1a11,#150e0a 60%,#0e0b09);
+  display:flex;align-items:center;justify-content:space-between;padding:0 34px}
+#karte .mittag .k{font-size:15px;letter-spacing:.15em;white-space:nowrap;color:var(--copper-hi);display:flex;align-items:center;gap:12px}
+#karte .mittag .k i{width:11px;height:11px;border-radius:50%;background:var(--ember);box-shadow:0 0 16px var(--ember)}
+#karte .mittag h2{font-weight:850;font-size:70px;line-height:.9;margin-top:12px}
+#karte .mittag h2 em{font-family:'Instrument Serif';font-stretch:100%;font-weight:400;text-transform:none;font-size:34px;color:var(--bone-2);margin-left:16px}
+#karte .mittag .pr{font-weight:850;font-size:108px;line-height:.8;display:flex;gap:8px}
+#karte .mittag .pr small{font-size:.36em;margin-top:.1em}
+#karte .spalten{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;column-gap:52px;margin-top:22px}
+#karte .sp{display:flex;flex-direction:column;justify-content:space-between;min-height:0;min-width:0}
+#karte section{min-width:0}
+#karte section h3{font-weight:850;font-size:64px;line-height:.86;display:flex;align-items:baseline;gap:14px;padding-bottom:8px;border-bottom:1px solid rgba(212,135,90,.5);margin-bottom:4px;white-space:nowrap}
+#karte section h3 em{font-family:'Geist Mono';font-stretch:100%;font-weight:400;font-size:14px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase}
+.z{display:flex;align-items:baseline;gap:10px;height:40px;border-bottom:1px solid rgba(241,233,220,.07);min-width:0}
+.z b{font-family:'Archivo';font-stretch:68%;font-weight:650;text-transform:uppercase;font-size:27px;letter-spacing:.01em;white-space:nowrap;line-height:40px}
+.z .st{color:var(--copper);font-size:15px;transform:translateY(-4px)}
+.z .ch{display:inline-flex;gap:1px;color:#ff6a2a;transform:translateY(1px)}
+.z .ch svg{width:15px;height:15px}
+.z .f{flex:1;min-width:6px}
+.z .m{font-family:'Geist Mono';font-size:15px;letter-spacing:.04em;color:var(--mute);white-space:nowrap}
+.z .p{font-family:'Archivo';font-stretch:62%;font-weight:800;font-size:31px;color:var(--copper);white-space:nowrap;line-height:40px}
+.hinw{font-family:'Geist Mono';font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-hi);height:34px;display:flex;align-items:center}
+#karte .fuss{flex:none;height:86px;margin-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:14px;letter-spacing:.16em;color:var(--dim)}
+#karte .fuss b{color:var(--bone-2);font-weight:500}
+
+/* ---------- Atmosphäre ---------- */
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.glut{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(circle,#ffd2a8 0%,#ff7a2e 45%,rgba(255,90,31,0) 72%);will-change:transform,opacity}
+.korn{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.fuge{position:absolute;top:0;width:14px;height:1920px;margin-left:-7px;background:#000;z-index:50;box-shadow:0 0 0 1px #1a1a1a}
+body.export .fuge{display:none}
+</style>
+</head>
+<body>
+<div id="buehne">
+  <div id="wand">
+    <div id="kats"></div>
+    <div id="film">
+      <div class="bild" id="bild"></div>
+      <div class="rand" id="rand"></div>
+      <div class="ft l" id="ftl">
+        <div class="eye mono"><i></i>Signature · N° 01</div>
+        <h1 class="arch"><span>Brisket</span><span class="kupfer">Burger</span></h1>
+        <div class="claim ser">16 Stunden im Rauch.<br>Schicht für Schicht.</div>
+      </div>
+      <div class="ft r" id="ftr">
+        <div class="lab mono">Was drin ist</div>
+        <ul class="zut" id="zut"></ul>
+        <div class="preis arch kupfer" id="fpreis"></div>
+      </div>
+    </div>
+    <div class="fx" id="fxw"></div>
+  </div>
+  <div id="karte"></div>
+  <div class="korn"></div>
+  <div class="fuge" style="left:1080px"></div><div class="fuge" style="left:2160px"></div><div class="fuge" style="left:3240px"></div>
+</div>
+<script src="../js/daten.js"></script>
+<script src="js/wall.js"></script>
+</body>
+</html>
